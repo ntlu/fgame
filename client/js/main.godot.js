@@ -42,12 +42,18 @@ async function bootGodotEngine() {
         const engine = new window.Engine({
             canvas: canvasEl,
             executable: './godot/index',
-            mainPack: './godot/index.pck',
+            mainPack: 'index.pck',
             canvasResizePolicy: 2,
             focusCanvas: true
         });
 
-        await engine.startGame();
+        await Promise.all([
+            engine.init('./godot/index'),
+            engine.preloadFile('./godot/index.pck', 'index.pck')
+        ]);
+        await engine.start({
+            args: ['--main-pack', 'index.pck']
+        });
         if (statusEl) statusEl.style.display = 'none';
     } catch (err) {
         console.warn('[GodotBoot]', err);
