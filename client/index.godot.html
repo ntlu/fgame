@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cauca Project — Godot UI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        #game-screen.godot-host {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background: #0b1e16;
+            overflow: hidden;
+        }
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        #godot-status {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            font-size: 16px;
+            pointer-events: none;
+            padding: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="sidebar-toggle" class="sidebar-toggle-btn">☰</button>
+
+    <div id="sidebar" class="sidebar">
+        <button id="leave-game-btn" class="leave-game-btn" style="display: none;">🚪 Ra sảnh</button>
+
+        <div id="connection-panel">
+            <div id="online-details">
+                <div>Máy chủ: <span id="socket-status" class="status-disconnected">Mất kết nối</span></div>
+                <div>ID kết nối: <span id="socket-id">---</span></div>
+                <div>Số người kết nối: <span id="connected-clients">---</span></div>
+                <div>Đồng bộ cuối: <span id="last-sync">---</span></div>
+                <div>Bạn là: <span id="local-player-seat">Khán giả</span></div>
+            </div>
+            <div id="offline-details"
+                style="display: none; margin-top: 10px; background: rgba(30, 41, 59, 0.6); padding: 10px; border-radius: 6px;">
+                <div style="font-weight: bold; color: #3b82f6; margin-bottom: 5px;">Mode: OFFLINE</div>
+                <div>User: <span id="offline-user" style="color: #fbbf24;"></span></div>
+                <div>Opponent: <span style="color: #ef4444;">AI BOT</span></div>
+            </div>
+            <div id="user-info-panel"
+                style="display: none; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: rgba(30, 41, 59, 0.8); border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="font-size: 13px; font-weight: bold;">User: <span id="current-username"
+                        style="color: #fbbf24;"></span></div>
+                <button id="logout-btn"
+                    style="padding: 4px 8px; background: #e53e3e; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 11px;">Đăng
+                    xuất</button>
+            </div>
+            <button id="reset-game-btn"
+                style="margin-top: 5px; padding: 5px; background: #e53e3e; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px;">Đặt
+                lại trò chơi</button>
+        </div>
+
+        <div id="sidebar-dynamic-content"></div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen-overlay" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-logo">🂠 Câu Cá (Godot)</div>
+            <h2 class="auth-title">Đăng nhập</h2>
+            <div class="input-group">
+                <input type="password" id="access-code-input" placeholder="Nhập mã truy cập..." autocomplete="off">
+                <div id="login-error" class="error-msg" style="display: none;">Mã truy cập không hợp lệ</div>
+            </div>
+            <button id="login-submit-btn" class="primary-btn">Vào Game</button>
+        </div>
+    </div>
+
+    <!-- Mode Selection Screen -->
+    <div id="mode-screen" class="screen-overlay" style="display: none;">
+        <div class="mode-container" style="position: relative;">
+            <button id="mode-logout-btn" class="mode-logout-btn">🚪 Đăng xuất</button>
+            <h1 class="greeting">Xin chào, <span id="greeting-username"></span>!</h1>
+            <h3 class="mode-subtitle">Chọn chế độ chơi (Godot UI)</h3>
+            <div class="mode-grid">
+                <div class="mode-card active-mode" id="mode-online-4">
+                    <div class="mode-icon">🌐</div>
+                    <h3>Online 4 Người</h3>
+                    <p>Chơi qua Socket.IO với 4 người thật.</p>
+                </div>
+                <div class="mode-card active-mode" id="mode-online-2">
+                    <div class="mode-icon">👥</div>
+                    <h3>Online 2 Người</h3>
+                    <p>Chơi qua Socket.IO với 1 người thật khác.</p>
+                </div>
+                <div class="mode-card active-mode" id="mode-offline-4">
+                    <div class="mode-icon">🤖</div>
+                    <h3>Offline 4 Người</h3>
+                    <p>Chơi 1 mình với 3 người máy (AI).</p>
+                </div>
+                <div class="mode-card active-mode" id="mode-offline-2">
+                    <div class="mode-icon">👤</div>
+                    <h3>Offline 2 Người</h3>
+                    <p>1 người + 1 AI.</p>
+                </div>
+            </div>
+            <div id="mode-error" class="error-msg" style="display: none; margin-top: 20px; font-size: 14px;"></div>
+        </div>
+    </div>
+
+    <!-- Godot Game Screen -->
+    <div id="game-screen" class="godot-host" style="display: none;">
+        <canvas id="canvas"></canvas>
+        <div id="godot-status">Đang tải Godot Engine...</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="./js/main.godot.js"></script>
+</body>
+
+</html>

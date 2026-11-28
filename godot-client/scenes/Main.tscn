@@ -1,0 +1,170 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.18, 0.13, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Đang kết nối..."
+
+[node name="ActionLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.8, 0.25, 1)
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/RootVBox/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResetBtn" type="Button" parent="Margin/RootVBox/TopBar/Buttons"]
+layout_mode = 2
+text = "Ván mới"
+
+[node name="LeaveBtn" type="Button" parent="Margin/RootVBox/TopBar/Buttons"]
+layout_mode = 2
+text = "Ra sảnh"
+
+[node name="OpponentsBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="TableSection" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="DeckPanel" type="PanelContainer" parent="Margin/RootVBox/TableSection"]
+custom_minimum_size = Vector2(96, 130)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="DeckLabel" type="Label" parent="Margin/RootVBox/TableSection/DeckPanel"]
+layout_mode = 2
+text = "Nọc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TableGrid" type="GridContainer" parent="Margin/RootVBox/TableSection"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="BottomSection" type="VBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HandBox" type="HBoxContainer" parent="Margin/RootVBox/BottomSection"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ActionButtons" type="HBoxContainer" parent="Margin/RootVBox/BottomSection"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="PlayBtn" type="Button" parent="Margin/RootVBox/BottomSection/ActionButtons"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "Đánh bài"
+
+[node name="ClearBtn" type="Button" parent="Margin/RootVBox/BottomSection/ActionButtons"]
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+text = "Bỏ chọn"
+
+[node name="LobbyOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -80.0
+offset_right = 220.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LobbyVBox" type="VBoxContainer" parent="LobbyOverlay"]
+layout_mode = 2
+alignment = 1
+
+[node name="LobbyLabel" type="Label" parent="LobbyOverlay/LobbyVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ResultOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -140.0
+offset_right = 220.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultVBox" type="VBoxContainer" parent="ResultOverlay"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ResultLabel" type="Label" parent="ResultOverlay/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ResultNextBtn" type="Button" parent="ResultOverlay/ResultVBox"]
+layout_mode = 2
+text = "Chơi ván mới"
