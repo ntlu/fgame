@@ -1,0 +1,49 @@
+name: Export Godot Web
+
+on:
+  push:
+    branches:
+      - feat/godot-ui
+    paths:
+      - 'godot-client/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export-web:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Godot export templates
+        run: |
+          mkdir -p ~/.local/share/godot
+          if [ -d /root/.local/share/godot/export_templates ]; then
+            cp -rn /root/.local/share/godot/export_templates ~/.local/share/godot/
+          fi
+
+      - name: Export Godot Web
+        run: |
+          mkdir -p client/godot
+          godot --headless --path godot-client --import --quit || true
+          godot --headless --path godot-client --export-release "Web" ../client/godot/index.html
+
+      - name: Commit and push exported files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add client/godot/
+          if git diff --cached --quiet; then
+            echo "No changes in client/godot/"
+          else
+            git commit -m "chore(godot): auto export web build [skip ci]"
+            git push
+          fi
